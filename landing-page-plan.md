@@ -45,11 +45,11 @@ Menggunakan animasi horizontal scroll:
 
 | Layanan | Estimasi Waktu | Alur Harga (Mulai Dari) | Fokus Utama |
 | --- | --- | --- | --- |
-| **Landing Page / E-Katalog** | 5 - 10 Hari Kerja | Rp 3.500.000+ | UI Modern, Copywriting, SEO |
-| **AI Chatbot (WA/Web)** | 1 - 2 Minggu | Rp 5.000.000+ | Integrasi API, NLP, Database |
-| **FnB & Coffee System** | 2 - 4 Minggu | Rp 7.500.000+ | Inventory, POS, Multi-Outlet |
-| **System Management** | 4 - 8 Minggu | Rp 15.000.000+ | Flow Khusus, Hak Akses, Cloud |
-| **Accounting & Sales** | 3 - 5 Minggu | Rp 10.000.000+ | Laporan Pajak, Jurnal, Invoicing |
+| **Landing Page / E-Katalog** | 1 - 5 Hari Kerja | Rp 3.500.000+ | UI Modern, Copywriting, SEO |
+| **AI Chatbot (WA/Web)** | 1 - 3 Minggu | Rp 1.000.000+ | Integrasi API, NLP, Database |
+| **FnB & Coffee System** | 1 - 3 Minggu | Rp 7.000.000+ | Inventory, POS, Multi-Outlet |
+| **System Management** | 1 - 3 Minggu | Rp 10.000.000+ | Flow Khusus, Hak Akses, Cloud |
+| **Accounting & Sales** | 1 - 3 Minggu | Rp 15.000.000+ | Laporan Pajak, Jurnal, Invoicing |
 
 **Sistem Pembayaran (Alur Harga):**
 

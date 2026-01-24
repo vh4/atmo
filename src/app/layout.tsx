@@ -14,8 +14,40 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Atmo - Engineered for Scale, Designed for Impact",
-  description: "Atmo membangun ekosistem digital mulai dari AI Chatbot hingga sistem manajemen kompleks.",
+  title: "Atmo - Jasa Pembuatan Website & Sistem Digital (UMKM, FnB, Toko Online)",
+  description: "Atmo menyediakan jasa pembuatan website profesional untuk UMKM, sistem kasir FnB, toko online, dan AI Chatbot. Solusi digital engineered for scale, designed for impact.",
+  keywords: [
+    "Jasa pembuatan website",
+    "Jasa pembuatan website UMKM",
+    "Jasa landing page",
+    "Jasa pembuatan toko online",
+    "Sistem kasir FnB",
+    "Aplikasi kasir",
+    "Jasa pembuatan software",
+    "Web development Indonesia",
+    "Atmo Tech",
+    "Atmo",
+  ],
+  authors: [{ name: "Atmo Tech Team" }],
+  creator: "Atmo Tech",
+  publisher: "Atmo Tech",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
+  openGraph: {
+    title: "Atmo - Solusi Digital & Website Profesional",
+    description: "Bangun bisnis Anda dengan website dan sistem digital terbaik dari Atmo. Spesialis UMKM, FnB, dan Toko Online.",
+    url: "https://wirsumatmo.tech",
+    siteName: "Atmo Tech",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -43,6 +75,71 @@ export default function RootLayout({
               {children}
             </SmoothScroll>
           </main>
+
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: `[${JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "ProfessionalService",
+                "name": "Atmo Tech",
+                "image": "https://wirsumatmo.tech/icon.png",
+                "url": "https://wirsumatmo.tech",
+                "telephone": "+628985379396",
+                "priceRange": "$$",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressCountry": "ID"
+                },
+                "openingHoursSpecification": {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday"
+                  ],
+                  "opens": "09:00",
+                  "closes": "17:00"
+                },
+                "hasMap": "https://maps.google.com/?q=Jakarta+Selatan,+Indonesia"
+              })},${JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "itemListElement": [
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 1,
+                    "name": "Services",
+                    "description": "Layanan Jasa Pembuatan Website, Aplikasi, dan AI Chatbot",
+                    "url": "https://wirsumatmo.tech/#services"
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 2,
+                    "name": "About",
+                    "description": "Tentang Atmo Tech Consultant",
+                    "url": "https://wirsumatmo.tech/#about"
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 3,
+                    "name": "Privacy Policy",
+                    "description": "Kebijakan Privasi Atmo",
+                    "url": "https://wirsumatmo.tech/privacy"
+                  },
+                  {
+                    "@type": "SiteNavigationElement",
+                    "position": 4,
+                    "name": "Terms of Service",
+                    "description": "Syarat dan Ketentuan Layanan",
+                    "url": "https://wirsumatmo.tech/terms"
+                  }
+                ]
+              })}]`
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

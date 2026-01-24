@@ -111,14 +111,14 @@ const services = [
         title: "Accounting & Sales",
         description: "Akurasi data keuangan, laporan pajak, dan jurnal otomatis.",
         image: "/assets/3d/accounting.png",
-        time: "3 - 5 Bulan",
+        time: "1 - 3 Bulan",
         className: "sm:col-span-1 lg:col-span-1",
     },
     {
         title: "Landing Page & E-Katalog",
         description: "Visual yang menjual dengan performa tinggi dan SEO friendly.",
         image: "/assets/3d/landing.png",
-        time: "5 - 10 Hari",
+        time: "1 - 5 Hari",
         className: "sm:col-span-1 lg:col-span-1",
     },
 ]

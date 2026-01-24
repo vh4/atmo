@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils"
 const services = [
     {
         name: "Landing Page / E-Katalog",
-        price: "Rp 3.5jt",
+        price: "Rp 1jt",
         priceSuffix: "+",
-        time: "5 - 10 Hari Kerja",
+        time: "1 - 5 Hari Kerja",
         features: [
             "Modern UI/UX Design",
             "SEO Optimization",
@@ -23,9 +23,9 @@ const services = [
     },
     {
         name: "AI Chatbot (WA/Web)",
-        price: "Rp 5.0jt",
+        price: "Rp 2jt",
         priceSuffix: "+",
-        time: "1 - 2 Minggu",
+        time: "1 - 3 Bulan",
         features: [
             "Custom Knowledge Base",
             "WhatsApp API Integration",
@@ -36,9 +36,9 @@ const services = [
     },
     {
         name: "FnB & Coffee System",
-        price: "Rp 7.5jt",
+        price: "Rp 7jt",
         priceSuffix: "+",
-        time: "2 - 4 Minggu",
+        time: "1 - 3 Bulan",
         features: [
             "Point of Sale (POS)",
             "Inventory Management",
@@ -49,9 +49,9 @@ const services = [
     },
     {
         name: "System Management",
-        price: "Rp 15.0jt",
+        price: "Rp 10jt",
         priceSuffix: "+",
-        time: "4 - 8 Minggu",
+        time: "1 - 3 Bulan",
         popular: true,
         features: [
             "Custom Business Logic",
@@ -63,9 +63,9 @@ const services = [
     },
     {
         name: "Accounting & Sales",
-        price: "Rp 10.0jt",
+        price: "Rp 15jt",
         priceSuffix: "+",
-        time: "3 - 5 Minggu",
+        time: "1 - 3 Bulan",
         features: [
             "Automated Journaling",
             "Tax Reports",
