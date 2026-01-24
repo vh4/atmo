@@ -15,7 +15,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wirsumatmo.tech'),
-
+  verification: {
+    google: 'google-site-verification=-oaKYyk8IPkC3gIrsmSHwZHDZz4GbgleomxKAkalnD4',
+  },
   title: "Atmo - Engineered for Scale, Designed for Impact",
   description: "Atmo membangun ekosistem digital mulai dari AI Chatbot hingga sistem manajemen kompleks.",
 };
