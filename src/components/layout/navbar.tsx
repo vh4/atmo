@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import { Menu, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const navLinks = [
     { name: "Services", href: "#services" },
@@ -24,7 +25,6 @@ export function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
-    // Close menu when resizing to desktop
     useEffect(() => {
         const handleResize = () => {
             if (window.innerWidth >= 768) {
@@ -39,20 +39,20 @@ export function Navbar() {
         <>
             <nav
                 className={cn(
-                    "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+                    "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
                     isScrolled
-                        ? "bg-white/80 backdrop-blur-xl shadow-sm py-3 border-b border-border/50"
-                        : "bg-transparent py-4 md:py-6"
+                        ? "bg-background/80 backdrop-blur-xl py-3 border-b border-border"
+                        : "bg-transparent py-5 md:py-8"
                 )}
             >
                 <div className="container max-w-6xl mx-auto px-4 flex items-center justify-between">
                     {/* Logo */}
                     <a href="/" className="flex items-center gap-2 group">
-                        <div className="w-9 h-9 md:w-10 md:h-10 bg-gradient-to-br from-primary to-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 group-hover:scale-110 transition-transform duration-300">
-                            <span className="text-white font-bold text-lg md:text-xl">A</span>
+                        <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center transition-transform duration-300">
+                            <span className="text-primary-foreground font-extrabold text-lg tracking-tighter">A</span>
                         </div>
-                        <span className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
-                            Atmo<span className="text-primary">.</span>
+                        <span className="text-xl font-bold tracking-tight text-foreground group-hover:text-foreground/80 transition-colors">
+                            Atmo<span className="text-muted-foreground/40">.</span>
                         </span>
                     </a>
 
@@ -62,17 +62,18 @@ export function Navbar() {
                             <a
                                 key={item.name}
                                 href={item.href}
-                                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-primary/5 rounded-full transition-all duration-300"
+                                className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                             >
                                 {item.name}
                             </a>
                         ))}
                     </div>
 
-                    {/* CTA Button */}
-                    <div className="hidden md:block">
+                    {/* Theme Toggle & CTA */}
+                    <div className="hidden md:flex items-center gap-4">
+                        <ThemeToggle />
                         <a href="https://wa.me/628985379396" target="_blank" rel="noopener noreferrer">
-                            <Button className="rounded-full h-10 px-6 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-105 transition-all duration-300">
+                            <Button className="rounded-full h-10 px-6 bg-primary text-primary-foreground hover:bg-primary/90 transition-all font-bold text-sm">
                                 Konsultasi
                                 <ArrowRight className="ml-2 h-4 w-4" />
                             </Button>
@@ -80,20 +81,23 @@ export function Navbar() {
                     </div>
 
                     {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        aria-label="Toggle menu"
-                    >
-                        {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                    </button>
+                    <div className="flex items-center gap-2 md:hidden">
+                        <ThemeToggle />
+                        <button
+                            className="p-2 text-foreground"
+                            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                            aria-label="Toggle menu"
+                        >
+                            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                        </button>
+                    </div>
                 </div>
             </nav>
 
             {/* Mobile Menu Overlay */}
             <div
                 className={cn(
-                    "fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden transition-opacity duration-300",
+                    "fixed inset-0 z-40 bg-black/80 backdrop-blur-sm md:hidden transition-opacity duration-300",
                     isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
                 )}
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -102,48 +106,40 @@ export function Navbar() {
             {/* Mobile Menu Panel */}
             <div
                 className={cn(
-                    "fixed top-0 right-0 z-50 h-full w-[280px] bg-white shadow-2xl md:hidden transition-transform duration-300 ease-out",
+                    "fixed top-0 right-0 z-50 h-full w-full bg-background md:hidden transition-transform duration-300 ease-out",
                     isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
                 )}
             >
-                <div className="p-6">
-                    {/* Close button */}
-                    <div className="flex justify-end mb-8">
-                        <button
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="p-2 rounded-lg hover:bg-secondary transition-colors"
-                            aria-label="Close menu"
-                        >
-                            <X className="h-6 w-6" />
-                        </button>
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex flex-col gap-2">
-                        {navLinks.map((item, idx) => (
+                <div className="p-6 pt-20">
+                    <div className="flex flex-col gap-6 items-center">
+                        {navLinks.map((item) => (
                             <a
                                 key={item.name}
                                 href={item.href}
-                                className="py-3 px-4 text-lg font-medium text-foreground hover:text-primary hover:bg-primary/5 rounded-xl transition-all duration-300"
+                                className="text-3xl font-extrabold text-foreground tracking-tighter"
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                style={{ animationDelay: `${idx * 50}ms` }}
                             >
                                 {item.name}
                             </a>
                         ))}
-                    </div>
-
-                    {/* CTA */}
-                    <div className="mt-8">
-                        <a href="https://wa.me/628985379396" target="_blank" rel="noopener noreferrer">
-                            <Button className="w-full rounded-full h-12 text-base shadow-lg shadow-primary/20">
-                                Konsultasi Gratis
-                                <ArrowRight className="ml-2 h-5 w-5" />
-                            </Button>
-                        </a>
+                        <div className="pt-10 w-full">
+                            <a href="https://wa.me/628985379396" target="_blank" rel="noopener noreferrer">
+                                <Button className="w-full rounded-full h-14 text-lg bg-primary text-primary-foreground hover:bg-primary/90 font-bold">
+                                    Konsultasi Gratis
+                                    <ArrowRight className="ml-2 h-5 w-5" />
+                                </Button>
+                            </a>
+                        </div>
                     </div>
                 </div>
+                <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="absolute top-6 right-6 text-foreground"
+                >
+                    <X className="h-8 w-8" />
+                </button>
             </div>
         </>
     )
 }
+

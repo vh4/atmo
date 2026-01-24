@@ -5,6 +5,8 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { Navbar } from "@/components/layout/navbar";
 
+import { ThemeProvider } from "@/components/theme-provider";
+
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
@@ -22,14 +24,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <body
-        className={`${plusJakarta.variable} antialiased`}
+        className={`${plusJakarta.variable} antialiased selection:bg-white selection:text-black`}
       >
-        <SmoothScroll>
-          <Navbar />
-          {children}
-        </SmoothScroll>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {/* Global Unified Background Grid */}
+          <div className="fixed inset-0 next-grid pointer-events-none z-0" />
+
+          <main className="relative z-10">
+            <SmoothScroll>
+              <Navbar />
+              {children}
+            </SmoothScroll>
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    /* Default (Light Mode) - Matches --primary (Blackish) background, --primary-foreground (White) text */
+    :root {
+      --bg-color: #171717; 
+      --text-color: #fafafa;
+    }
+    
+    /* Dark Mode - Matches --primary (White) background, --primary-foreground (Black) text */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+      }
+    }
+    
+    .box { fill: var(--bg-color); }
+    .text { 
+        fill: var(--text-color); 
+        font-family: system-ui, -apple-system, sans-serif; 
+        font-weight: 800; 
+    }
+  </style>
+  <rect width="32" height="32" rx="8" class="box" />
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="20" class="text">A</text>
+</svg>
