@@ -6,6 +6,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { Navbar } from "@/components/layout/navbar";
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { Analytics } from '@vercel/analytics/next';
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -48,6 +49,7 @@ export default function RootLayout({
             </SmoothScroll>
           </main>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
