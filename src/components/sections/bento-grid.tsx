@@ -148,7 +148,7 @@ export function BentoGrid() {
             {/* Background glow remains as it is static */}
             <div className="absolute top-1/2 left-1/4 w-[500px] h-[500px] bg-foreground/5 rounded-full blur-[150px] pointer-events-none" />
 
-            <div className="container max-w-6xl mx-auto relative z-10">
+            <div className="container max-w-6xl mx-auto px-4 relative z-10">
                 {/* Header */}
                 <div ref={headerRef} className="max-w-3xl mb-16 md:mb-24">
                     <span className="inline-block text-muted-foreground/40 font-bold text-xs uppercase tracking-[0.2em] mb-4">

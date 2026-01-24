@@ -29,14 +29,14 @@ export function Hero() {
     return (
         <section
             ref={containerRef}
-            className="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-4 pt-32 pb-20 bg-transparent"
+            className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-32 pb-20 bg-transparent"
         >
             {/* Subtle glow effect remains as it is static */}
             <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[500px] bg-foreground/[0.05] blur-[120px] rounded-full pointer-events-none" />
 
             <div
                 ref={contentRef}
-                className="container relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto"
+                className="container relative z-10 flex flex-col items-center text-center max-w-5xl mx-auto px-4"
             >
                 {/* Badge */}
                 <div
@@ -56,14 +56,14 @@ export function Hero() {
 
                 {/* Subtitle */}
                 <p
-                    className="text-muted-foreground text-lg sm:text-xl max-w-2xl mb-12 leading-relaxed px-4"
+                    className="text-muted-foreground text-lg sm:text-xl max-w-2xl mb-12 leading-relaxed"
                 >
                     Atmo membangun ekosistem digital mulai dari AI Chatbot hingga sistem manajemen kompleks.
                     Mengubah hambatan teknis menjadi keunggulan kompetitif bagi bisnis Anda.
                 </p>
 
                 {/* Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto px-2 sm:px-0">
+                <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                     <a href="https://wa.me/628985379396" target="_blank" rel="noopener noreferrer">
                         <Button
                             size="lg"
